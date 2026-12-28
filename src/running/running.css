@@ -1,0 +1,58 @@
+.sports [data-command=running],#lobby.sprinting {--accent:#58efff;--lime:#58efff}
+#run-hud {
+  position:absolute;inset:0;pointer-events:none;display:flex;align-items:flex-start;justify-content:space-between;
+  padding:max(14px,3vh) 3vw;font:800 clamp(18px,3.4vh,32px)/1.15 var(--cond);text-transform:uppercase;
+}
+#run-hud :is(b,button),#run-hud>strong,#run-hud>p {background:#08152cef;color:white;border-radius:.32em;padding:.42em .8em}
+#run-hud button {pointer-events:auto;min-height:44px}
+#run-hud>strong,#run-hud>p {position:absolute;left:50%;translate:-50%;text-align:center}
+#run-hud>strong {color:#ffe477;top:12%;font-size:1.15em;width:max-content;max-width:92%}
+#run-hud>p {bottom:3%;font-size:.78em;white-space:nowrap}
+.run-feed {position:absolute;left:2%;bottom:10%}
+#run-hud .tracker-image {padding:0;max-width:var(--feed-width,100%);min-width:44px;margin:auto}
+#run-hud .tracker-bar button {width:44px;padding:0;flex:none}
+.lane-guide {position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);pointer-events:none}
+.lane-guide span {color:transparent;font-size:0}
+.lane-guide span+span {border-left:2px dashed #fffc}
+.lane-guide .active {background:#58efff20;box-shadow:inset 0 -3px #58efff}
+#run-hud.aligning {background:#07132288}
+.aligning .run-feed {inset:50% auto auto 50%;translate:-50% -50%}
+.aligning .tracker {width:min(89vw,var(--feed-width,60vh),680px)}
+.run-feed .tracker {max-width:max(6em + 44px,var(--feed-width,90vw))}
+.run-feed .tracker-fps {display:none}
+.jump-zone {position:absolute;inset:0 0 auto;display:flex;align-items:end;padding-left:4%;background:#a4ff3229;border-bottom:2px solid #cfff43;color:#eaff96;font:800 12px/1.25 var(--cond);text-shadow:0 1px 3px black;text-transform:uppercase;pointer-events:none}
+.aligning .jump-zone {font-size:clamp(14px,2.5vh,22px)}
+.jump-zone.cleared {background:#9fff5380;border-color:white}
+#run-hud.aligning>p {white-space:normal;width:max-content;max-width:92%}
+.run-feed .tracker-image canvas {max-height:none}
+.aligning .tracker-fps,.aligning .tracker-bar {display:none}
+.aligning .lane-guide span {color:white;font:800 clamp(14px,3vh,24px)/2 var(--cond);text-transform:uppercase;text-shadow:0 1px 4px black}
+.aligning .lane-guide .active {background:#58efff33;box-shadow:inset 0 0 0 3px #58efff}
+#run-hud.aligning>strong {top:5%;z-index:1;font-size:1em}
+@media(max-aspect-ratio:6/5){
+  .run-intro .cricket-copy+.cricket-copy {position:static;max-width:100%;text-align:center;margin:0}
+  .run-intro .cricket-copy {text-shadow:0 1px 5px #000,0 1px 4px #000}
+  #lobby.sprinting {background:linear-gradient(#05091335,transparent 22%,#070c14a6 46%,#070c14f2 61%,#070c14)}
+}
+@media(max-width:920px){
+  .sports button {padding:0 .52em}
+  .sports button .icon {display:none}
+}
+@media(max-width:620px){
+  .sports {left:41%;gap:1vw}
+  .sports button {padding:0 .32em;font-size:clamp(12px,3.36vw,17px)}
+  #run-hud>strong {top:14%;font-size:min(1em,6.3vw)}
+  #run-hud.aligning>strong {max-width:46%;font-size:min(1em,5.4vw)}
+}
+@media(max-width:620px) and (orientation:portrait){
+  /* Let the real preview height set the next row, including upright feeds. */
+  #run-hud:not(.aligning):has(.run-feed:not([hidden])) {
+    display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:max-content 1fr;row-gap:.4em
+  }
+  #run-hud>b {grid-area:1/1;justify-self:start}
+  #run-hud>button {grid-area:1/3;justify-self:end}
+  #run-hud:not(.aligning) .run-feed {position:static;grid-area:1/2}
+  #run-hud:not(.aligning):has(.run-feed:not([hidden]))>strong {
+    position:static;translate:none;grid-area:2/1/3/-1;justify-self:center
+  }
+}

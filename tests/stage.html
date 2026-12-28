@@ -1,0 +1,17 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{margin:0}#art{position:fixed;inset:0;background:#08090d url('/scenes/lobby.webp') center/cover no-repeat}canvas{position:absolute;inset:0;width:100%;height:100%;}</style>
+<div id="art"><canvas></canvas><canvas></canvas></div>
+<script type="module">
+import { Stage } from '../src/art/stage.ts'
+import { Combat } from '../src/combat.ts'
+const stage = new Stage(document.querySelector('#art'))
+const view=new URLSearchParams(location.search).get('v')
+const m=new Combat().state
+m.phase='fight'
+if(view!==null) stage.fight(Number(view))
+window.game=m
+window.stage=stage
+let ticks=0
+stage.renderer.setAnimationLoop(()=>{stage.render(.016,m,[null,null]);if(ticks++===3)window.ready=stage.renderer.info.render})
+</script>

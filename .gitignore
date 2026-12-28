@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+artifacts/
+test-results/
+*.log
+*.local
+*.pem
+*.key
+*.zip
+*-unsaved-copy.md

@@ -1,0 +1,13 @@
+id,role,type,description,size/ratio,style line ref,source
+fighter,Player and rival,3D rig,Layered industrial exosuits with opening faceplates and streaming fabric,2m,kinetik,procedural
+looks,Fighter choice,3D accessories,Raze orange fangs / Echo arctic fins / Onyx gold horns / Volt purple crest,4,kinetik,procedural
+stage,Combat environment,3D scene,Night arena with layered skyline and reflective platform,wide,kinetik,procedural
+vfx,Impact feedback,3D and canvas,Energy arcs sparks parry rings streaks and motes,dynamic,kinetik,procedural
+versus,Matchup graphic,SVG,Fast dry brush lettering with fractured slash,1:1,kinetik,hand-authored
+wordmark,Brand,SVG,Slanted split K mark with custom wordmark,wide,kinetik,hand-authored
+interface,Interaction symbols,SVG,Monoline action icons,24px,kinetik,lucide
+audio,Game score and feedback,Web Audio,Adaptive electronic groove and layered synthesized impacts,stereo,kinetik,procedural
+pose,Player motion,MediaPipe,Pose Landmarker Lite on device,33 landmarks,tracking,Google
+hen-dash-course,Running environment,3D scene,Orchards and windmills along a three-lane farm track with canvas textures,192 m loop,kinetik,procedural
+hen-dash-obstacles,Running obstacles,Instanced meshes,Animated hens and striped hurdle and duck gates,3 lanes,kinetik,procedural
+running-cover,Running picker,WebP,In-game farm and runner rendered by tests/covers.mjs,960x1080,kinetik,local render

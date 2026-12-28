@@ -1,0 +1,38 @@
+{
+  "name": "kinetik",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local motion-controlled 3D boxing and cricket",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "start": "node server.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:ui": "node tests/play.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "5.3.1",
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "cannon-es": "^0.20.0",
+    "lucide": "0.468.0",
+    "qrcode": "1.5.4",
+    "selfsigned": "5.5.0",
+    "three": "0.187.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/three": "0.187.0",
+    "@types/ws": "^8.18.1",
+    "playwright": "1.65.1",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

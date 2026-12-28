@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="description" content="Play motion-controlled boxing, cricket and three-lane running." />
+    <meta property="og:title" content="Kinetik — Boxing, Cricket &amp; Running" />
+    <meta property="og:description" content="Step into the ring, bat at the crease or dodge giant chickens in Hen Dash." />
+    <link rel="icon" href="/k.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/covers/boxing.webp" />
+    <title>Kinetik — Boxing, Cricket &amp; Running</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Kinetik">
+      <div id="world" aria-hidden="true">
+        <div id="art"><canvas></canvas><canvas></canvas></div>
+      </div>
+      <section id="lobby" aria-label="Match setup"></section>
+      <section id="fight" aria-label="Match" hidden></section>
+      <section id="cricket" aria-label="Cricket" hidden></section>
+      <div id="boot"><img src="/k.svg" alt="Kinetik" /><span>Loading games</span></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <output id="stats" hidden></output>
+      <dialog id="panel"></dialog>
+      <noscript>This local game needs JavaScript and WebGL 2.</noscript>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+/* The library uses stills rendered by tests/covers.mjs, so the live scene
+   can sleep while a player is choosing a game. */
+#lobby.picking {
+  background:radial-gradient(ellipse at 12% 5%,#46231e66,transparent 46%),
+    radial-gradient(ellipse at 94% 80%,#19334b66,transparent 53%),
+    repeating-linear-gradient(119deg,#ffffff03 0 1px,transparent 1px 13px),#090d16;
+}
+#lobby.picking>:not(.topbar,.game-picker),.picking .topbar :is(.sports,.modes,.controls-btn,.divider,.all-games),
+#lobby:not(.picking) .wordmark {display:none}
+#lobby.picking .wordmark h1 {display:block}
+#lobby .topbar {background:#080c16eb;backdrop-filter:blur(14px)}
+.all-games,.setup-camera {
+  min-height:44px;padding:0 1em;gap:.55em;border-radius:8px;border:1px solid #ffffff38;
+  background:#ffffff0a;font:700 clamp(15px,1.2vw,21px) var(--ui);
+}
+.all-games:hover,.setup-camera:hover,#lobby .utilities button:hover {background:#ffffff18;color:white}
+#lobby .utilities {gap:5px;margin:0}
+#lobby .utilities button {min-width:44px;min-height:44px;border-radius:8px}
+#lobby .utilities .controls-btn {padding-inline:.6em}
+.game-picker {
+  position:absolute;inset:calc(var(--bar-height) + env(safe-area-inset-top)) 0 0;
+  width:min(90%,154vh,1600px);margin:auto;display:grid;align-content:center;
+  gap:clamp(18px,3.7vh,56px);padding:max(20px,3vh) 0 max(20px,env(safe-area-inset-bottom));
+  grid-template-rows:auto minmax(0,min(55vh,36vw,640px)) auto;
+}
+.picker-title,.game-picker footer,.game-picker footer span,.cover-bottom {display:flex;align-items:center}
+.picker-title,.game-picker footer {justify-content:space-between;gap:12px}
+.picker-title h2 {
+  font:400 clamp(36px,min(5vw,7.8vh),102px)/1.14 var(--display);letter-spacing:.006em;
+  text-transform:uppercase;transform:skew(-9deg);margin-left:.06em;
+}
+.picker-title em {color:#ff6337;font-style:normal}
+.setup-camera.active {color:#75ffd1;border-color:#75ffd18c}
+.game-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,36px)}
+.game-cover {
+  --tint:#ff663d;isolation:isolate;display:flex;align-items:end;position:relative;
+  text-align:left;overflow:hidden;border-radius:16px;border:1px solid #ffffff40;
+  background:#121624;min-height:0;white-space:normal;box-shadow:0 14px 34px #0004;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.game-cover[data-command=cricket] {--tint:#d2ff53}
+.game-cover[data-command=running] {--tint:#56edff}
+.game-cover img,.game-cover::after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.game-cover img {object-fit:cover;object-position:50% 15%;transition:transform .35s}
+.game-cover::after {
+  content:"";background:linear-gradient(0deg,#070b14 0%,#070b14ed 16%,#070b148c 37%,transparent 65%),
+    linear-gradient(130deg,#03050a55,transparent 30%);
+}
+.game-cover:is(:hover,:focus-visible) {transform:translateY(-4px);border-color:var(--tint);box-shadow:0 0 0 2px var(--tint),0 16px 40px #0007}
+.game-cover:focus-visible {outline:0}
+.game-cover:is(:hover,:focus-visible) img {transform:scale(1.045)}
+.cover-symbol,.cover-bottom i {display:grid;place-items:center}
+.cover-symbol {position:absolute;top:5%;left:6%;border-radius:9px;background:#080c16de;color:var(--tint);width:2.1em;height:2.1em;font-size:clamp(16px,1.6vw,30px)}
+.cover-info {padding:0 7% 5%;width:100%}
+.cover-name {display:block;font:400 clamp(34px,min(4.35vw,7.3vh),90px)/1.15 var(--display);text-transform:uppercase;transform:skew(-9deg);text-shadow:0 3px 10px #0009}
+.cover-copy {display:block;margin:.32em 0 1.05em;color:#e1e6f1;font-size:clamp(14px,min(1.24vw,2.15vh),23px);line-height:1.25}
+.cover-bottom {gap:.5em;border-top:1px solid #ffffff36;padding-top:.82em;font:700 clamp(14px,min(1.22vw,2.1vh),24px)/1 var(--cond);text-transform:uppercase;letter-spacing:.045em}
+.cover-bottom>.icon {color:var(--tint)}
+.cover-bottom i {margin-left:auto;width:2.15em;height:2.15em;border-radius:50%;color:#0b1019;background:var(--tint)}
+.game-picker footer {font-size:clamp(14px,1.17vw,21px);color:#bbc5d7}
+.game-picker footer span {gap:.6em}
+.game-picker kbd {padding:.24em .52em;border:1px solid #ffffff33;border-bottom-width:2px;border-radius:5px;color:#eef1fa;background:#ffffff09;font:600 .92em var(--ui)}
+.game-picker kbd:last-child {margin-left:.7em}
+/* Setup and pause screens share a common toolbar and action sizing. */
+#lobby:not(.picking) .sports {left:47%;gap:.45vw}
+#lobby:not(.picking) .sports button {padding:0 .85em}
+#lobby .flat,.cricket-choice button,.chase-settings button {border-radius:8px;min-height:44px}
+#lobby .flat {background:#0b101cee}
+#lobby .flat:hover {border-color:white;background:#252b39}
+#lobby .flat.active {background:#10372e}
+#lobby.sprinting #play::before {background:#58efff;border-color:#c9faff;box-shadow:0 7px 32px #58efff28}
+#lobby .fighter-select h2 {font-size:clamp(38px,min(5.7vw,9vh),112px)}
+.cricket-intro .cricket-input,.batting .cricket-input {text-wrap:balance}
+#panel {border-radius:16px;background:linear-gradient(145deg,#1a2130,#0c101b 80%);border-color:#ffffff30}
+#panel .stack :is(.primary,.secondary)::before,#panel .panel-actions button::before {border-radius:8px;transform:none}
+#panel .stack button,#panel .panel-actions button,.close-btn {min-height:44px}
+#panel .hint+.hint,#panel .hint+.stack {margin-top:1em}
+.utilities [data-command=settings] span {display:none}
+.picker-actions,.help-games,.preferences-foot,.preferences h3,.guide-games section {display:flex;align-items:center;gap:.65em}
+.help-games {min-height:44px;min-width:44px;font-size:clamp(15px,1.2vw,21px);color:#dae2f1}
+.help-games:hover {color:#ff936e}
+@media(min-width:720px){
+  #lobby.picking .utilities [data-command=settings] {width:auto;gap:.5em;padding-inline:.8em;background:#ffffff10}
+  .picking .utilities [data-command=settings] span {display:inline}
+}
+@media(max-width:719px){
+  .help-games span {display:none}
+  .picker-actions {gap:0}
+  .game-picker .picker-title h2 {font-size:min(5.2vw,7vh)}
+  .picker-title {gap:4px}
+  .game-picker .setup-camera {padding-inline:.45em;font-size:13px}
+}
+#panel.settings-modal {width:min(94vw,560px);display:flex;flex-direction:column;padding:0}
+#panel.settings-modal:not([open]) {display:none}
+.settings-modal .panel-head,.preferences-foot {margin:0;padding:1em 1.4em;flex:none}
+.settings-modal .panel-head {border-bottom:1px solid var(--line);align-items:center}
+.settings-modal .panel-head h2 {font-size:2em}
+.preferences {overflow:auto;scrollbar-width:thin;padding:0 1.4em 1em}
+.preferences section {margin-top:1em}
+.preferences h3 {padding:.6em .75em;color:#ffab88;letter-spacing:.09em;text-transform:uppercase;font:700 1em var(--cond);background:#ffffff08;border-radius:7px}
+.preferences .option {min-height:3.1em;padding:.62em .2em}
+.preferences h3+.option {border:0}
+.preferences .slider:has(:disabled) {opacity:.55}
+.preferences .footwork {display:grid;grid-template-columns:auto 1fr auto;gap:.25em .55em}
+.preferences .footwork input {width:100%;min-width:0}
+.preferences .footwork small {grid-column:1/-1}
+.preferences-foot {justify-content:space-between;border-top:1px solid var(--line);padding-block:.65em}
+.preferences-foot button {min-height:44px}
+.preferences-foot span {font-size:.88em;text-align:right;color:#9bdcc7}
+.guide-games section {border-top:1px solid var(--line);margin-top:1em;padding-top:1em;gap:1em}
+.guide-games img {width:21%;border-radius:9px}
+.guide-games h3 {margin-bottom:.3em;color:#ffab88}
+.guide-games {margin-bottom:1em}
+@media(max-height:480px){
+  .settings-modal .panel-head,.preferences-foot {padding-block:.2em}
+  .settings-modal .eyebrow {display:none}
+  .settings-modal .panel-head h2 {font-size:1.45em}
+}
+@media(max-width:1000px){
+  #lobby:not(.picking) .sports button {padding:0 .48em}
+  #lobby .utilities .divider {display:none}
+  .cover-copy {min-height:2.5em}
+}
+@media(max-width:800px){
+  #lobby:not(.picking) .sports {display:none}
+  #lobby:not(.picking) .topbar::after {content:'Boxing';position:absolute;left:46%;transform:translateX(-50%);font:700 18px var(--cond);text-transform:uppercase;letter-spacing:.07em}
+  #lobby.batting:not(.picking) .topbar::after {content:'Cricket'}
+  #lobby.sprinting:not(.picking) .topbar::after {content:'Running'}
+  #lobby .utilities {gap:0}
+  .all-games {padding:0 .65em}
+  .game-picker .key-guide {display:none}
+  .game-picker footer {justify-content:center}
+}
+@media(max-width:430px){#lobby:not(.picking) .topbar::after {display:none}}
+@media(max-aspect-ratio:6/5){
+  #lobby .fighter-select h2 {font-size:min(10.3vw,6.4vh)}
+  .game-picker {gap:1.7vh;padding-block:2.5vh max(2vh,env(safe-area-inset-bottom));grid-template-rows:auto 1fr auto}
+  .picker-title h2 {font-size:clamp(24px,5.8vw,54px)}
+  .setup-camera {padding:0 .64em;font-size:clamp(13px,2.8vw,20px);gap:.4em}
+  .game-grid {grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.6vh}
+  .game-cover {align-items:center;justify-content:start;border-radius:13px}
+  .game-cover img {left:auto;width:59%;object-position:center 16%}
+  .game-cover::after {background:linear-gradient(90deg,#0c111e 41%,#0c111e99 54%,transparent 76%)}
+  .cover-info {padding:0 0 0 5%;width:55%}
+  .cover-symbol {display:none}
+  .cover-name {font-size:clamp(30px,min(9vw,6vh),74px)}
+  .cover-copy {min-height:0;margin:.45em 0 .75em;font-size:clamp(13px,2.85vw,19px)}
+  .cover-bottom {border:0;padding:0;color:var(--tint);font-size:clamp(12px,2.8vw,20px);gap:.28em;letter-spacing:.015em}
+  .cover-bottom i {position:absolute;bottom:8%;right:4%;width:2.35em;height:2.35em}
+  .cover-bottom>.icon,.game-picker .key-guide {display:none}
+  .game-picker footer {justify-content:center;font-size:clamp(12px,2.92vw,18px)}
+  .batting .cricket-input {max-width:90%;text-align:center}
+  #lobby.batting:not(.sprinting,.picking) .match-options {
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;
+    row-gap:clamp(10px,2.4vh,28px);bottom:max(2.8vh,env(safe-area-inset-bottom));
+  }
+  #lobby.batting:not(.sprinting) .player-0 {position:static;width:auto;grid-column:1;grid-row:1}
+  #lobby.batting:not(.sprinting) .center-choices {position:static;grid-column:1/-1;grid-row:2}
+  .batting:not(.sprinting) .cricket-copy {top:min(calc(24% + 28vw),40%);line-height:1.24}
+  .batting:not(.sprinting) .cricket-kicker {top:14%}
+  .batting:not(.sprinting) .cricket-intro h2 {top:20%;font-size:min(11.4vw,7.2vh)}
+  .batting .fighter-select {margin:.5vh 0}
+  .batting .player-choices .flat {padding:0 .56em}
+  .batting .player-choices .face-choice {width:44px}
+  .batting .player-choices .face-choice span {display:none}
+}
+@media(max-aspect-ratio:6/5) and (max-height:720px){
+  .batting:not(.sprinting) .cricket-copy {display:none}
+  #lobby.batting:not(.sprinting) .cricket-best {display:none}
+}
+@media(max-aspect-ratio:6/5) and (max-height:590px){
+  #lobby.batting .cricket-choice button,#lobby.batting .chase-settings button {min-height:32px}
+  #lobby.batting:not(.sprinting) .cricket-kicker {display:none}
+  .batting:not(.sprinting) .cricket-input {display:none}
+}
+@media(max-height:620px){
+  .game-picker {gap:2.3vh;padding-block:1.8vh}
+  .cover-copy,.game-picker footer {display:none}
+  .cover-bottom {border:none;padding-top:.4em}
+  .game-picker {grid-template-rows:auto 1fr}
+  .picker-title h2 {font-size:min(5.85vw,8.5vh)}
+  .cover-name {font-size:min(7.4vw,8.4vh)}
+  .cover-symbol {display:none}
+  #lobby.batting .cricket-choice button,#lobby.batting .chase-settings button {min-height:34px}
+}
+@media(max-height:480px) and (min-aspect-ratio:6/5){
+  .game-picker {width:91%}
+  .cover-bottom>.icon {display:none}
+  .cover-bottom {font-size:12px}
+  .sprinting .run-intro h2+.cricket-copy {display:block}
+  .batting .cricket-copy,.batting .cricket-kicker,.batting .cricket-best {display:none}
+  .batting .cricket-intro h2 {font-size:9vh}
+  .batting .match-options .center-choices {gap:1vh}
+  .batting .cricket-input {font-size:12px}
+}
+.calm .game-cover,.calm .game-cover img {transition:none;transform:none}

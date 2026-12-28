@@ -1,0 +1,20 @@
+KINETIK / Cricket sound effects
+
+bat.mp3 — “Baseball Hitting Bat.wav” by SocializedArtist45, via Freesound.
+https://freesound.org/people/SocializedArtist45/sounds/266595/
+Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+MP3 preview; leading silence skipped and levels adjusted at playback.
+
+ball.mp3 — “Hit a ball” by Breviceps, via Freesound.
+https://freesound.org/people/Breviceps/sounds/457039/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+wood.wav — “Wood Hits 2.wav” from Hit sounds by pauliuw.
+https://opengameart.org/content/hit-sounds
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+stand.mp3 — “09 - Ambience and cheering” from Free Crowd Cheering Sounds
+by Gregor Quendel (https://www.gregorquendel.com/), via OpenGameArt.
+https://opengameart.org/content/free-crowd-cheering-sounds
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+Excerpt of the recording. Playback length, fades and levels vary by shot.
